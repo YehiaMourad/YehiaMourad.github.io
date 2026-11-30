@@ -25,6 +25,11 @@
   .steps.s4 + p { margin-top: 22px; }
   @media (max-width: 760px) { .steps.s4 { grid-template-columns: 1fr 1fr; } }
   .sw { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-inline-end: 8px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  /* walkthrough video: muted loop, pause button, still for reduced motion */
+  .walk { position: relative; }
+  .walk video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; box-shadow: var(--shadow); background: var(--surface); }
+  .walk .vbtn { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .walk .vbtn svg { width: 16px; height: 16px; }
 </style>
 <script src="theme.js"></script>
 <script defer="" src="i18n.js"></script>
@@ -35,6 +40,7 @@
   Same structure as fahs.html.
   - class="detail" hides in TL;DR mode, class="tldr" shows only in TL;DR mode.
   - Cover: assets/misbar-cover.webp, same layout as the Fahs and Benaa covers; also the thumbnail on the home list, popup and Canvas.
+  - Walkthrough: assets/misbar-walkthrough.mp4 (30s, muted, 720p) + poster; pause button, no autoplay with reduced motion.
   - Screens: approved design v2 (focus-lens hero, Readex Pro), 30 Nov. Contact is still a v1 shot.
   - TODO before publishing: confirm the Role line, and that Misbar is fine with a public case study and the preview link.
 -->
@@ -68,6 +74,22 @@ Misbar Alkawn builds information systems, and its flagship product is Primex ERP
 <div><dt>Scope</dt><dd>Homepage, inner pages, service and value pages · design system</dd></div>
 <div><dt>Language</dt><dd>Arabic RTL · English</dd></div>
 </dl>
+<!-- ===== Walkthrough video ===== -->
+<figure class="wide walk">
+<video aria-label="30-second walkthrough of the Misbar homepage, desktop and mobile" autoplay loop muted playsinline poster="assets/misbar-walkthrough-poster.webp" preload="metadata" src="assets/misbar-walkthrough.mp4"></video>
+<button aria-label="Pause video" class="chip vbtn" type="button"><svg fill="currentColor" viewbox="0 0 24 24"><rect height="14" rx="1.5" width="4" x="6" y="5"></rect><rect height="14" rx="1.5" width="4" x="14" y="5"></rect></svg></button>
+<figcaption>The site in 30 seconds: the hero, every homepage section, then mobile.</figcaption>
+</figure>
+<script>
+(() => {
+  const fig = document.currentScript.previousElementSibling, v = fig.querySelector("video"), b = fig.querySelector(".vbtn");
+  const pause = '<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>', play = '<path d="M8 5.5v13l11-6.5z"/>';
+  const sync = () => { const p = v.paused; b.querySelector("svg").innerHTML = p ? play : pause; b.setAttribute("aria-label", p ? "Play video" : "Pause video"); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+  b.addEventListener("click", () => { v.paused ? v.play() : v.pause(); });
+  v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+})();
+</script>
 <!-- ===== TL;DR ===== -->
 <section class="tldr">
 <h2>The short version</h2>
