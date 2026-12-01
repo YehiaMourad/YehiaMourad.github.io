@@ -559,6 +559,40 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
     .mode a { gap: 5px; padding: 0 9px; }
     .mode a:not(.on) .t { display: none; }
   }
+/* ================= Walker: first-visit entrance, idle life, eyes, spotlight ================= */
+/* 1 · entrance: a little hop when he arrives */
+.p-in .eyes { transition: transform .12s ease-out; }
+/* 2 · the hero wave + hand-drawn arrow */
+.hey-hand { display: inline-block; transform-origin: 70% 80%; }
+.hey-hand.go { animation: wk-hey .28s ease-in-out 6 alternate; }
+@keyframes wk-hey { from { transform: rotate(-12deg); } to { transform: rotate(22deg); } }
+.wk-arrow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; overflow: visible; transition: opacity .5s; }
+.wk-arrow.gone { opacity: 0; }
+.wk-arrow path { fill: none; stroke: var(--coral); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wk-arrow .line { animation: wk-draw 1.1s cubic-bezier(.6,0,.3,1) forwards; }
+.wk-arrow .head { opacity: 0; animation: wk-fade .2s 1s forwards; }
+.wk-arrow text { font: 600 26px "Caveat", cursive; fill: var(--coral); paint-order: stroke; stroke: var(--sky-1, #fff); stroke-width: 5px; stroke-linejoin: round; opacity: 0; animation: wk-fade .4s .15s forwards; }
+@keyframes wk-draw { to { stroke-dashoffset: 0; } }
+@keyframes wk-fade { to { opacity: 1; } }
+/* 3 · idle life */
+.p-in.wk-tap .leg-b { animation: wk-tap .17s ease-in-out 6 alternate; }
+@keyframes wk-tap { from { transform: rotate(0); } to { transform: rotate(-18deg); } }
+.p-in > svg { pointer-events: auto; cursor: pointer; }
+/* 5 · spotlight */
+.wk-spot { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(ellipse var(--sw, 220px) var(--sh, 150px) at var(--sx, 50%) var(--sy, 50%), transparent 55%, rgba(12, 8, 30, .62) 100%); }
+.wk-spot.on { opacity: 1; }
+/* + coral bubble */
+.say { background: var(--coral); color: #fff; box-shadow: 0 8px 22px rgba(255, 106, 61, .38); }
+.say::after { border-top-color: var(--coral); }
+.say kbd { background: #fff; color: #1a1030; }
+.say .tap { background: #fff; color: var(--coral); }
+.say.show { animation: wk-nudge 2.4s ease-in-out .8s infinite; }
+@keyframes wk-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+/* + bigger walker on desktop */
+@media (min-width: 761px) { .player { width: calc(62 / 1600 * 100%); margin-left: calc(-31 / 1600 * 100%); } }
+@media (prefers-reduced-motion: reduce) { .hey-hand.go, .say.show, .p-in.wk-tap .leg-b { animation: none; } .wk-arrow .line { animation: none; stroke-dashoffset: 0; } .wk-arrow .head, .wk-arrow text { animation: none; opacity: 1; } }
+
 </style>
 </head>
 <body>
@@ -575,7 +609,7 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
 <section class="hero" id="top">
   <div class="stage">
     <div class="copy">
-      <span class="hey">👋 hey, I'm Yehia</span>
+      <span class="hey"><span class="hey-hand">👋</span> hey, I'm Yehia</span>
       <h1>Designing so users never <span class="strike">file a ticket.</span></h1>
       <p>Senior product designer in Cairo. I turn complex B2B and AI products into flows people actually get.</p>
     </div>
@@ -1005,8 +1039,8 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
                 <path d="M11 11.6 C12.8 9.6 15.4 9.4 16.8 11 M20.4 6.6 C22.4 5.4 24.8 5.6 26 7.2 M29.4 7.6 C31.4 7.8 32.8 9.2 33.2 11 M10.2 16.6 C11.4 15.6 12.8 15.6 13.6 16.4" fill="none" stroke="#c4beb5" stroke-width="1" stroke-linecap="round"/>
                 <g class="face">
                   <path d="M21.4 20.2 Q23.4 19 25.4 20 M28.6 19.8 Q30.6 18.8 32.4 19.8" fill="none" stroke="#4f4a45" stroke-width="1.1" stroke-linecap="round"/>
-                  <ellipse cx="23.6" cy="23.8" rx="1.5" ry="1.9" fill="#18181a"/><ellipse cx="30.6" cy="23.6" rx="1.5" ry="1.9" fill="#18181a"/>
-                  <circle cx="24.1" cy="23.1" r=".5" fill="#fff"/><circle cx="31.1" cy="22.9" r=".5" fill="#fff"/>
+                  <g class="eyes"><ellipse cx="23.6" cy="23.8" rx="1.5" ry="1.9" fill="#18181a"/><ellipse cx="30.6" cy="23.6" rx="1.5" ry="1.9" fill="#18181a"/>
+                  <circle cx="24.1" cy="23.1" r=".5" fill="#fff"/><circle cx="31.1" cy="22.9" r=".5" fill="#fff"/></g>
                   <ellipse cx="20.6" cy="27.8" rx="2.2" ry="1.3" fill="#ff6a3d" opacity=".45"/><ellipse cx="34" cy="27.4" rx="1.8" ry="1.2" fill="#ff6a3d" opacity=".45"/>
                   <path d="M24.4 28.6 Q27.4 31.6 30.6 28.4" fill="none" stroke="#18181a" stroke-width="1.2" stroke-linecap="round"/>
                 </g>
@@ -1494,7 +1528,7 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
   let py = STREET, undo = null;
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-  const unit = () => phone() ? 70 / 46 : 1; // the walker is drawn bigger on phones
+  const unit = () => phone() ? 70 / 46 : 62 / 46; // the walker is drawn at 62 wide on desktop, 70 on phones
   function tween(ms, fn) {
     return new Promise(done => {
       if (reduce) { fn(1); return done(); }
@@ -1849,11 +1883,177 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
   player.style.setProperty("--px", px);
   if (!phone()) camera(true);
   addEventListener("resize", () => { if (!phone()) camera(true); });
-  say.innerHTML = touch ? `Hi! Tap anywhere to walk with me 👆` : `Hey! Use <kbd>←</kbd><kbd>→</kbd> to walk with me`;
-  say.classList.add("start");
-  comeBack();
-  setTimeout(() => { if (!moved && !guide.walk) say.classList.add("show"); }, 1200);
-  setTimeout(drawTrail, 1500);
+  /* ---------- Walker: entrance, idle life, eyes that follow you ---------- */
+  // first visit (the intro hasn't played yet): walk-in, drawn arrow from the intro, spotlight.
+  // return visits: a short wave. Both: idle life, eyes, a poke when you click him.
+  const stage = document.querySelector(".stage"), heyHand = document.querySelector(".hey-hand");
+  const eyes = pIn.querySelector(".eyes"), body = pIn.querySelector("svg");
+  const firstVisit = !guide.walk && !guide.intro;
+  let idleT = 0, idling = false, idleN = 0, watchT = 0;
+
+  function showHello() {
+    say.innerHTML = touch ? `Hi! Tap anywhere to walk with me 👆` : `Hey! Use <kbd>←</kbd><kbd>→</kbd> to walk with me`;
+    say.classList.remove("end"); say.classList.add("start", "show");
+  }
+  // keep the speech bubble on screen even when the mouse parallax slides the city sideways
+  (function keepIn() {
+    if (say.classList.contains("show")) {
+      const cur = parseFloat(say.style.marginLeft) || 0, r = say.getBoundingClientRect();
+      const want = Math.max(0, cur + 10 - r.left);
+      if (Math.abs(want - cur) > .5) say.style.marginLeft = want.toFixed(1) + "px";
+    } else if (say.style.marginLeft) say.style.marginLeft = "";
+    requestAnimationFrame(keepIn);
+  })();
+
+  async function jump(h) {
+    pIn.classList.add("no-anim");
+    await tween(420, k => setPos(null, STREET - Math.sin(Math.PI * k) * h, null));
+    pIn.classList.remove("no-anim");
+  }
+  async function entrance() {
+    const HOME = 40;
+    busy = true;
+    if (firstVisit) learnt("intro"); // play it once, even if they leave through a chip without walking
+    if (firstVisit && !reduce) {
+      // he walks in from the edge, hops, turns to you and waves
+      setPos(-70, STREET, 1);
+      await wait(600);
+      pIn.classList.add("walking");
+      await tween(1600, k => setPos(-70 + (HOME + 70) * k, null, null));
+      pIn.classList.remove("walking");
+      await wait(180);
+      await jump(14);
+      pose("wave"); pop("👋 Hi!"); heyWave();
+      await wait(1400);
+      pose("wave", false);
+    } else {
+      setPos(HOME, STREET, 1);
+      await wait(firstVisit ? 1200 : 700);
+      if (!firstVisit && !moved) { pose("wave"); pop("👋"); await wait(1000); pose("wave", false); }
+      else heyWave();
+    }
+    busy = false;
+    if (firstVisit && !moved) {
+      showHello();
+      setTimeout(() => !moved && drawArrow(), 250);
+      spotOn();
+      watch();
+    } else if (!guide.walk && !moved) showHello(); // still hasn't walked him: keep the how-to bubble
+    setTimeout(drawTrail, 400);
+    idleReset();
+  }
+
+  // the 👋 in the hero waves along with him, and an arrow is drawn from the intro down to him
+  function heyWave() { if (!heyHand) return; heyHand.classList.remove("go"); void heyHand.offsetWidth; heyHand.classList.add("go"); }
+  let arrow = null;
+  function drawArrow() {
+    arrowOff(true);
+    const p = document.querySelector(".copy p"), st = stage.getBoundingClientRect();
+    if (!p) return;
+    const pr = p.getBoundingClientRect(), br = (say.classList.contains("show") ? say : body).getBoundingClientRect();
+    const sx = pr.left - st.left + 4, sy = pr.bottom - st.top + 34;
+    const tx = br.left - st.left + 22, ty = br.top - st.top - 10;
+    const lane = Math.max(14, Math.min(sx, tx) - 26), dy = ty - sy;
+    if (dy < 60) return; // no room on very short screens
+    const d = `M${sx + 2} ${sy + 8} C${lane} ${sy + dy * .3}, ${lane} ${sy + dy * .72}, ${tx} ${ty}`;
+    const ang = Math.atan2(ty - (sy + dy * .72), tx - lane), a1 = ang + 2.6, a2 = ang - 2.6;
+    const head = `M${tx + Math.cos(a1) * 11} ${ty + Math.sin(a1) * 11} L${tx} ${ty} L${tx + Math.cos(a2) * 11} ${ty + Math.sin(a2) * 11}`;
+    arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    arrow.setAttribute("class", "wk-arrow"); arrow.setAttribute("aria-hidden", "true");
+    arrow.innerHTML = `<text x="${sx + 16}" y="${sy + 8}">that's me, come walk with me</text><path class="line" d="${d}"/><path class="head" d="${head}"/>`;
+    stage.appendChild(arrow);
+    const line = arrow.querySelector(".line"), len = line.getTotalLength();
+    line.style.strokeDasharray = len; line.style.strokeDashoffset = reduce ? 0 : len;
+  }
+  function arrowOff(now) {
+    if (!arrow) return;
+    const a = arrow; arrow = null;
+    if (now) return a.remove();
+    a.classList.add("gone"); setTimeout(() => a.remove(), 600);
+  }
+  addEventListener("resize", () => { if (arrow) drawArrow(); });
+
+  // spotlight: on a first visit the city dims around him until you move or tap
+  let spot = null, spotRaf = 0;
+  function spotOn() {
+    spot = document.createElement("div"); spot.className = "wk-spot"; stage.appendChild(spot);
+    (function f() {
+      if (!spot) return;
+      const r = body.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      spot.style.setProperty("--sx", r.left - s.left + r.width * 2.2 + "px");
+      spot.style.setProperty("--sy", r.top - s.top + r.height * .2 + "px");
+      spot.style.setProperty("--sw", Math.max(200, r.width * 7) + "px");
+      spot.style.setProperty("--sh", Math.max(150, r.height * 2.6) + "px");
+      spotRaf = requestAnimationFrame(f);
+    })();
+    requestAnimationFrame(() => spot && spot.classList.add("on"));
+  }
+  function spotOff() { if (!spot) return; cancelAnimationFrame(spotRaf); const s = spot; spot = null; s.classList.remove("on"); setTimeout(() => s.remove(), 650); }
+  addEventListener("pointerdown", e => { spotOff(); if (!e.target.closest(".say")) arrowOff(); }, true);
+  addEventListener("scroll", () => spotOff(), { passive: true });
+
+  // once he starts walking, the first-visit extras step aside
+  function watch() {
+    watchT = setInterval(() => { if (moved) { arrowOff(); spotOff(); clearInterval(watchT); } }, 150);
+  }
+
+  // idle life: leave him for a few seconds and he gets restless
+  function idleReset() { clearTimeout(idleT); idleT = setTimeout(idleAct, 5000); }
+  async function idleAct() {
+    if (busy || inside || !onStreet() || document.body.classList.contains("sheet-open") || pIn.classList.contains("walking") || target != null || dir) return idleReset();
+    idling = true;
+    await [lookAround, tapFoot, waveAgain, stretch][idleN++ % 4]();
+    idling = false; idleReset();
+  }
+  async function lookAround() {
+    const f0 = pIn.classList.contains("flip");
+    pIn.classList.toggle("flip", !f0); await wait(650);
+    pIn.classList.toggle("flip", f0); await wait(450);
+    pIn.classList.toggle("flip", !f0); await wait(350);
+    pIn.classList.toggle("flip", f0); pop("?");
+  }
+  async function tapFoot() { pIn.classList.add("wk-tap"); await wait(1100); pIn.classList.remove("wk-tap"); }
+  const LINES = ["Psst… I can walk 👀", "Wanna see my work?", "Take me to a door →"];
+  let lineN = 0;
+  async function waveAgain() {
+    pose("wave");
+    if (!say.classList.contains("show") && !near) {
+      say.textContent = LINES[lineN++ % LINES.length];
+      say.classList.toggle("end", px > 1340); say.classList.add("show");
+      setTimeout(() => { if (!near) say.classList.remove("show"); }, 2600);
+    } else pop("👋");
+    await wait(1300); pose("wave", false);
+  }
+  async function stretch() { await jump(18); pop("!"); }
+  // click or tap him
+  const POKES = ["Hey 👋", "That tickles 😄", "Walk me to a door →", "I drew this city ✏️"];
+  let pokeN = 0;
+  body.addEventListener("click", async e => {
+    e.stopPropagation();
+    if (busy || idling) return;
+    idling = true; pop(POKES[pokeN++ % POKES.length]); await jump(20); idling = false; idleReset();
+  });
+  ["keydown", "pointerdown", "wheel", "touchstart"].forEach(t => addEventListener(t, () => { if (!idling) idleReset(); }, { passive: true }));
+
+  // his eyes follow your cursor (or your last tap), and he turns to face you
+  let ptr = null;
+  function eyesTick() {
+    if (!eyes) return;
+    if (!ptr || pIn.classList.contains("walking") || pIn.classList.contains("climbing")) { eyes.style.transform = ""; return; }
+    const r = body.getBoundingClientRect();
+    const cx = r.left + r.width * .59, cy = r.top + r.height * .33;
+    const dx = ptr[0] - cx, dy = ptr[1] - cy, d = Math.hypot(dx, dy) || 1;
+    if (!busy && !idling && !dir && target == null && !inside && Math.abs(dx) > r.width * 2.5) pIn.classList.toggle("flip", dx < 0);
+    const f = pIn.classList.contains("flip") ? -1 : 1, m = Math.min(1, d / 90);
+    eyes.style.transform = `translate(${(dx / d * 1.1 * m * f).toFixed(2)}px, ${(dy / d * .9 * m).toFixed(2)}px)`;
+  }
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") { ptr = [e.clientX, e.clientY]; eyesTick(); } }, { passive: true });
+  addEventListener("pointerdown", e => { ptr = [e.clientX, e.clientY]; setTimeout(eyesTick, 30); }, { passive: true });
+
+  let returning = false;
+  try { returning = !!sessionStorage.getItem("playground-return"); } catch (e) {}
+  if (returning) { comeBack(); idleReset(); }
+  else entrance();
   /* ---------- The sky: day in light mode, night in dark mode ---------- */
   (() => {
     const stage = document.querySelector(".stage"), handle = $("sun-handle");
