@@ -1220,7 +1220,7 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
     if (p.cta) row += `<a class="btn solid" href="${p.cta[1]}">${p.cta[0]} →</a>`;
     if (p.soon) row += `<span class="btn ghost">${p.kicker.startsWith("Visual") ? "Visuals" : "Case study"} coming soon</span>`;
     if (p.extra) row += `<a class="btn" href="${p.extra[1]}">${p.extra[0]} →</a>`;
-    if (p.copy) row += `<button class="btn solid" data-copy>Copy email</button><a class="btn" href="https://www.linkedin.com/in/yehia-mourad" target="_blank" rel="noopener">LinkedIn</a>`;
+    if (p.copy) row += `<button class="btn solid" data-copy>Copy email</button><a class="btn" href="https://www.linkedin.com/in/yehia-mourad" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.behance.net/Yehia-Mourad" target="_blank" rel="noopener">Behance</a>`;
     $("s-row").innerHTML = row;
     $("s-row").querySelectorAll("[data-copy]").forEach(b => b.onclick = copy);
     $("s-row").querySelectorAll('a[href^="#"]').forEach(a => a.onclick = close);
