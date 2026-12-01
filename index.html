@@ -22,6 +22,10 @@
   // the scene follows light/dark: day for light, night for dark
   (function () { var r = document.documentElement, t = r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); r.dataset.time = t === "dark" ? "night" : "day"; })();
 </script>
+<script>
+  // motion layer: hide the hero copy for its entrance (motion.js takes over; failsafe after 3s)
+  (function () { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; var r = document.documentElement; r.classList.add("mo"); setTimeout(function () { r.classList.remove("mo"); }, 3000); })()
+</script>
 <style>
 /* =========================================================
    Cairo, drawn by hand in SVG. Every project is a place.
@@ -596,6 +600,7 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
 @media (prefers-reduced-motion: reduce) { .hey-hand.go, .say.show, .p-in.wk-tap .leg-b { animation: none; } .wk-arrow .line { animation: none; stroke-dashoffset: 0; } .wk-arrow .head, .wk-arrow text { animation: none; opacity: 1; } }
 
 </style>
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 
@@ -2148,5 +2153,6 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
 
 })();
 </script>
+<script src="motion.js" defer></script>
 </body>
 </html>
