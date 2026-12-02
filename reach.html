@@ -20,20 +20,12 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="style.css" rel="stylesheet"/>
 <style>
-  /* Reach only: outcome numbers (same pattern as tamoon.html's .tm-stats) */
-  .rl-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
-  .rl-stats > div { background: var(--surface); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
-  .rl-stats .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .rl-stats .v { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; line-height: 1.1; }
-  .rl-stats + p { margin-top: 22px; }
   .col .spec td:nth-child(2) { white-space: normal; font-weight: 400; }
   .col .spec td:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
   @media (max-width: 560px) { .col .spec { font-size: 13.5px; } .col .spec th, .col .spec td { padding: 10px 10px; } }
 
   /* "To confirm" marker: every unverified fact on this page wears one. Search for class="tbc" before publishing. */
   .tbc { display: inline-block; vertical-align: middle; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); border: 1px dashed currentColor; border-radius: 999px; padding: 4px 8px; margin-inline-start: 6px; white-space: nowrap; }
-  .rl-stats .tbc { display: table; margin: 10px 0 0; }
-  .rl-stats .v.tbd { color: var(--muted); }
 </style>
 <script src="theme.js"></script>
 <script defer="" src="i18n.js"></script>
@@ -45,7 +37,7 @@
   - class="detail" hides in TL;DR mode, class="tldr" shows only in TL;DR mode.
   - Cover: assets/reach-cover.webp, landscape (class "cover cover-wide").
   - Screens: assets/reach-*.webp, composed from the "Case Study" page of the Reach Figma file.
-  - TODO before publishing: replace or remove everything marked class="tbc" (shipped mobile nav in 04, the four numbers in 07).
+  - TODO before publishing: replace or remove everything marked class="tbc" (shipped mobile nav in 04).
 -->
 <a aria-label="Yehia Mourad, home" class="mark cs-mark" href="./"><img alt="" class="logo-l" src="assets/logo-header.svg"/><img alt="" class="logo-d" src="assets/logo-header-dark.svg"/></a>
 <div class="cs-tools">
@@ -198,22 +190,8 @@ Reach Link is a link-in-bio product built for the Gulf, where one link has to ho
 </tbody>
 </table>
 </section>
-<!-- ===== 07 Outcome ===== -->
 <section class="detail">
-<span class="num">07 / Outcome</span>
-<h2>Live at reach.link</h2>
-<p>The Home powers Reach Link today, with Free, PRO and PRO+ plans and pages in Arabic and English.</p>
-
-<!-- TODO: replace the four numbers below with real figures, or remove this block. -->
-<div class="rl-stats">
-<div><span class="k">Time to first link</span><span class="v tbd">__ sec</span><span class="tbc">To confirm</span></div>
-<div><span class="k">Active pages</span><span class="v tbd">__</span><span class="tbc">To confirm</span></div>
-<div><span class="k">Links per page</span><span class="v tbd">__</span><span class="tbc">To confirm</span></div>
-<div><span class="k">PRO conversion</span><span class="v tbd">__ %</span><span class="tbc">To confirm</span></div>
-</div>
-</section>
-<section class="detail">
-<span class="num">08 / What I learned</span>
+<span class="num">07 / What I learned</span>
 <h2>A preview is a promise</h2>
 <ul>
 <li><b>A live preview is a promise, not a decoration.</b> The moment it drifts from the real data, people stop trusting it.</li>
