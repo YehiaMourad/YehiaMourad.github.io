@@ -24,8 +24,6 @@
   .col .spec td:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
   @media (max-width: 560px) { .col .spec { font-size: 13.5px; } .col .spec th, .col .spec td { padding: 10px 10px; } }
 
-  /* "To confirm" marker: every unverified fact on this page wears one. Search for class="tbc" before publishing. */
-  .tbc { display: inline-block; vertical-align: middle; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); border: 1px dashed currentColor; border-radius: 999px; padding: 4px 8px; margin-inline-start: 6px; white-space: nowrap; }
 </style>
 <script src="theme.js"></script>
 <script defer="" src="i18n.js"></script>
@@ -37,7 +35,6 @@
   - class="detail" hides in TL;DR mode, class="tldr" shows only in TL;DR mode.
   - Cover: assets/reach-cover.webp, landscape (class "cover cover-wide").
   - Screens: assets/reach-*.webp, composed from the "Case Study" page of the Reach Figma file.
-  - TODO before publishing: replace or remove everything marked class="tbc" (shipped mobile nav in 04).
 -->
 <a aria-label="Yehia Mourad, home" class="mark cs-mark" href="./"><img alt="" class="logo-l" src="assets/logo-header.svg"/><img alt="" class="logo-d" src="assets/logo-header-dark.svg"/></a>
 <div class="cs-tools">
@@ -79,7 +76,7 @@ Reach Link is a link-in-bio product built for the Gulf, where one link has to ho
 <li>On desktop the Home is <b>split in two</b>: edit on the left, see the live page on a phone on the right.</li>
 <li>Each link row has a <b>drag handle and an on/off toggle</b>, so you can hide a link without deleting it.</li>
 <li>Adding a link takes <b>three steps</b>: pick a platform, type a username, and it's already live in the list.</li>
-<li>On mobile I tested <b>four layouts in real iOS Safari and Android Chrome</b>. A bottom tab bar fights Safari's own toolbar, so tabs went on top.</li>
+<li>On mobile I tested <b>four layouts in real iOS Safari and Android Chrome</b>. The <b>white background with bottom navigation</b> shipped.</li>
 <li>Live at reach.link, with Free, PRO and PRO+ plans.</li>
 </ul>
 
@@ -143,15 +140,18 @@ Reach Link is a link-in-bio product built for the Gulf, where one link has to ho
 <h2>Same Home, four ways, in real browsers</h2>
 <p>On a phone the preview no longer fits, so the questions became navigation and surface. I built every mix of a <b>white or gray background</b> with <b>navigation on top or at the bottom</b>, then checked each one inside iOS Safari and Android Chrome instead of on a bare phone frame.</p>
 
-<span class="pill">4A · Finding</span>
+<span class="pill">4A · What shipped</span>
+<h3>White, with the tabs at the bottom</h3>
+<p>The white background with bottom navigation (01) shipped. Home, Appearance and Analytics sit under the thumb, where they are in reach on a tall phone, and the white surface keeps the link cards and the brand blue crisp.</p>
+
+<span class="pill">4B · Finding</span>
 <h3>Two toolbars under one thumb</h3>
-<p>In iOS Safari, a bottom tab bar stacks right on top of the browser's own toolbar, which puts two bars of controls under the thumb. Tabs at the top avoid that, and keep Home, Appearance and Analytics in view while you scroll. <span class="tbc">To confirm: shipped variant</span></p>
-<!-- TODO: say which of the four variants shipped (01 white/bottom, 02 white/top, 03 gray/bottom, 04 gray/top), then remove the marker above. -->
+<p>Testing in real browsers showed the cost of that choice. In iOS Safari, the bottom tab bar stacks right on top of the browser's own toolbar, so two bars of controls share the bottom of the screen. That's the first thing I'd revisit (see 06).</p>
 
 </section>
 <figure class="wide detail">
 <img alt="Four Reach Link mobile Home variants inside iOS Safari: white or gray background, navigation at the bottom or on top" class="shot-img" onerror="this.closest('figure').remove()" src="assets/reach-mobile-ios.webp"/>
-<figcaption>iOS Safari: the bottom bar (01, 03) sits right on Safari's toolbar.</figcaption>
+<figcaption>iOS Safari: 01 shipped. Its bottom bar sits right on Safari's toolbar.</figcaption>
 </figure>
 <figure class="wide detail">
 <img alt="The same four Reach Link mobile Home variants inside Android Chrome" class="shot-img" onerror="this.closest('figure').remove()" src="assets/reach-mobile-android.webp"/>
@@ -177,7 +177,7 @@ Reach Link is a link-in-bio product built for the Gulf, where one link has to ho
 <section class="detail">
 <span class="num">06 / What I'd refine next</span>
 <h2>A fresh look at the shipped design</h2>
-<p>Looking back at the screens, five changes would make the Home faster to scan and easier to trust. Each one ties back to speed, control or confidence.</p>
+<p>Looking back at the screens, six changes would make the Home faster to scan and easier to trust. Each one ties back to speed, control or confidence.</p>
 
 <table class="spec">
 <thead><tr><th>#</th><th>What I saw</th><th>What I'd change</th></tr></thead>
@@ -187,6 +187,7 @@ Reach Link is a link-in-bio product built for the Gulf, where one link has to ho
 <tr><td>03</td><td><b>Four small, unlabeled row icons</b></td><td>Keep Edit and Stats visible. Move Share and Delete into a "more" menu, with a confirm step for Delete. <i>Control</i></td></tr>
 <tr><td>04</td><td><b>No preview on mobile</b></td><td>Add a floating "Preview" pill that opens the live page in a bottom sheet. <i>Confidence</i></td></tr>
 <tr><td>05</td><td><b>No first-run state</b></td><td>Guide the first minute: claim a username, add the first link, share. <i>Speed</i></td></tr>
+<tr><td>06</td><td><b>Two bottom bars in Safari</b></td><td>Move the tabs to the top on iOS Safari, or fold them into one floating bar that clears the browser toolbar. <i>Control</i></td></tr>
 </tbody>
 </table>
 </section>
