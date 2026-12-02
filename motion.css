@@ -10,6 +10,8 @@
 .mo-on .strike::after { animation-delay: 1.35s; }
 
 .mw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+/* hand-written (Caveat) glyphs lean past their box: give the mask room on the sides so the last letter is not clipped */
+.hand .mw { padding-left: .08em; padding-right: .2em; margin-left: -.08em; margin-right: -.2em; }
 .mw > span { display: inline-block; will-change: transform; }
 
 /* ---------- Eyebrow: a coral tick draws in before the label ---------- */
