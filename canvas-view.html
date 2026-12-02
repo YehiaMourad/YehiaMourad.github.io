@@ -78,13 +78,13 @@
 
   /* ---------- Board: everything on one screen ---------- */
   /* Scrolling canvas: an intro row (Hello, a wide About), then every case study three per row in page
-     order, then Experience (beside In progress), then Contact as a full-width closing row.
+     order, then Experience (full row), then Contact as a full-width closing row.
      Adding a case study: copy a .proj frame. */
   .board { max-width: 1480px; margin: 0 auto; padding: 104px 24px 56px;
     display: grid; gap: 46px 22px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .f-hello, .f-about { height: clamp(440px, 58vh, 560px); }
   .f-hello { order: 1; grid-column: span 5; } .f-about { order: 2; grid-column: span 7; }
-  .f-exp { order: 6; grid-column: span 8; height: clamp(420px, 54vh, 520px); }
+  .f-exp { order: 6; grid-column: 1 / -1; }
   .f-contact { order: 7; grid-column: 1 / -1; min-height: 280px; }
   .proj, .f-soon { order: 5; grid-column: span 4; aspect-ratio: 4 / 3; }
   @media (min-width: 1101px) { .f-soon { aspect-ratio: auto; } } /* same height as Experience beside it */
@@ -144,13 +144,12 @@
   .f-exp .frame-body { padding: clamp(14px, 2.2vh, 20px) clamp(14px, 1.4vw, 20px); display: flex; flex-direction: column; }
   .f-exp h2, .f-about h2 { font-size: clamp(17px, 2.4vh, 22px); font-weight: 700; letter-spacing: -.02em; }
   .f-exp h2 span, .f-about h2 span { color: var(--coral); }
-  .xrow { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; padding: .9vh 0; border-bottom: 1px solid var(--line); }
-  .xrow:first-of-type { margin-top: 1vh; border-top: 1px solid var(--line); }
-  .xrow b { font-size: clamp(13px, 1.7vh, 15px); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .xrow em { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--muted); align-self: center; white-space: nowrap; }
-  .xrow span { grid-column: 1 / -1; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .xrow.cur em { color: var(--accent); }
-  .more { margin-top: auto; padding-top: 1vh; font-size: 13px; font-weight: 600; color: var(--accent); }
+  /* Experience frame: a preview of the opened Journey cards (latest four), same card style */
+  .f-exp .jhead { margin-bottom: 4px; }
+  .f-exp .jhead p { font-size: 13px; }
+  .f-exp .jcards { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
+  .f-exp .jcard h3 { font-size: 17px; letter-spacing: -.015em; margin-top: 10px; line-height: 1.15; }
+  .more { margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--accent); }
 
   /* about */
   .f-about .frame-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -268,13 +267,14 @@
     .f-hello .frame-body { padding: 30px 26px; }
     .f-hello h1 { font-size: 52px; margin-top: 30px; }
     .f-hello p { font-size: 16px; }
-    .xrow { padding: 8px 0; }
+    .f-exp .jcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .brand .role { display: none; }
     .brand img { height: 20px; }
     .board { grid-template-columns: 1fr; }
     .f-hello, .f-about, .f-exp, .f-contact, .proj, .f-soon { grid-column: 1 / -1; }
+    .f-exp .jcards { grid-template-columns: 1fr; } .f-exp .jcard:nth-child(n+3) { display: none; }
     .mini { aspect-ratio: 3 / 4; padding: 8px; } .mini b { font-size: 12.5px; }
     .f-hello h1 { font-size: 44px; }
     .f-about .frame-body { grid-template-columns: 1fr; }
@@ -430,24 +430,28 @@
   <section class="frame f-exp" tabindex="0" role="button" data-open="journey" aria-label="Open full experience">
     <div class="frame-label"><span>Experience</span><span class="mono">2014 → 2026</span><span class="size">Open ↗</span></div>
     <div class="frame-body">
-      <h2>Where I've worked<span>.</span></h2>
-      <div class="xrow cur"><b>TwentyToo</b><em>2023–now</em><span>Senior Product Designer · AI-SaaS</span></div>
-      <div class="xrow"><b>Pleny</b><em>2026</em><span>Senior Product Designer · Part-time</span></div>
-      <div class="xrow"><b>Reach Link</b><em>2023–25</em><span>Senior UI/UX Designer · Kuwait</span></div>
-      <div class="xrow"><b>Geeks</b><em>2022–25</em><span>UI/UX Designer · Jordan</span></div>
-      <div class="xrow"><b>Automated Systems Co.</b><em>2022–23</em><span>UI/UX Designer · Kuwait Airlines</span></div>
-      <span class="more">+ <span id="more-n">6</span> more roles →</span>
+      <div class="jhead"><h2>Where I've worked<span>.</span></h2>
+        <p>8+ years in digital product design, 5+ on complex B2B and B2B2C. Remote with teams in Kuwait, Jordan and the UAE.</p></div>
+      <div class="jcards">
+        <article class="jcard cur"><span class="when">Dec 2023 – now</span><h3>TwentyToo</h3><span class="role">Senior Product Designer</span>
+          <p>End-to-end design for a B2B AI-SaaS platform, including its AI chat agent. UI style guide, a 96-component library, onboarding flows.</p><span class="metric">AI chat agent</span>
+          <div class="loc"><span>Current</span><span>Remote</span></div></article>
+        <article class="jcard"><span class="when">Apr – Sep 2026</span><h3>Pleny</h3><span class="role">Senior Product Designer</span>
+          <p>Led design for a food social network app. Restructured and improved the design system for the Android app, including a new onboarding theme.</p>
+          <div class="loc"><span>Part-time</span><span>UAE</span></div></article>
+        <article class="jcard"><span class="when">Jan 2023 – Dec 2025</span><h3>Reach Link</h3><span class="role">Senior Product Designer</span>
+          <p>Influencer–brand marketplace, performance dashboards, and an events system with QR check-in.</p><span class="metric">223 creators · 27 brands</span>
+          <div class="loc"><span>Kuwait · Remote</span></div></article>
+        <article class="jcard"><span class="when">Nov 2022 – Nov 2025</span><h3>Geeks</h3><span class="role">UI/UX Designer</span>
+          <p>Dopa, a travel and activities app with its web dashboard, and Jamal, a car rental app and website.</p>
+          <div class="loc"><span>Part-time</span><span>Jordan · Remote</span></div></article>
+      </div>
+      <span class="more">See all 11 roles →</span>
     </div>
     <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
   </section>
 
 
-  <section class="frame f-soon">
-    <div class="frame-label"><span>In progress</span><span class="mono">1</span></div>
-    <div class="frame-body">
-      <button class="mini" style="background:linear-gradient(140deg,#4f56d6,#9b5de5)" data-soon="Muzain"><i></i><small>Soon</small><b>Muzain</b></button>
-    </div>
-  </section>
 
   <section class="frame f-contact" id="contact">
     <div class="frame-label"><span>Contact</span></div>
@@ -568,13 +572,8 @@
   const desk = () => matchMedia("(min-width: 1101px) and (min-height: 621px)").matches;
   const over = b => b.scrollHeight > b.clientHeight + 1;
   function fit() {
-    document.querySelectorAll("[data-drop], .xrow").forEach(el => el.hidden = false);
-    if (!desk()) { document.getElementById("more-n").textContent = 11 - 5; return; }
-    // experience: drop rows from the bottom
-    const exp = document.querySelector(".f-exp .frame-body"), rows = [...exp.querySelectorAll(".xrow")];
-    let shown = rows.length;
-    while (over(exp) && shown > 2) rows[--shown].hidden = true;
-    document.getElementById("more-n").textContent = 11 - shown;
+    document.querySelectorAll("[data-drop]").forEach(el => el.hidden = false);
+    if (!desk()) return;
     // other frames: drop marked bits, lowest number first
     document.querySelectorAll(".f-hello .frame-body, .f-about .about-text").forEach(box => {
       const bits = [...box.querySelectorAll("[data-drop]")].sort((a, b) => a.dataset.drop - b.dataset.drop);
