@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Reach Link — Yehia Mourad</title>
+<meta content="Designing the Reach Link dashboard, where creators and small businesses build their link-in-bio page in under a minute, on desktop and on a phone." name="description"/>
+<meta content="Reach Link — Yehia Mourad" property="og:title"/>
+<meta content="Designing the Reach Link dashboard, where creators and small businesses build their link-in-bio page in under a minute, on desktop and on a phone." property="og:description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap" rel="stylesheet"/>
+<link href="favicon.ico" rel="icon" sizes="32x32"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="site.webmanifest" rel="manifest"/>
+<meta content="#efece6" name="theme-color"/>
+<meta content="https://yehiamourad.github.io/assets/og-image.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="style.css" rel="stylesheet"/>
+<style>
+  /* Reach only: outcome numbers (same pattern as tamoon.html's .tm-stats) */
+  .rl-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
+  .rl-stats > div { background: var(--surface); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+  .rl-stats .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .rl-stats .v { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; line-height: 1.1; }
+  .rl-stats + p { margin-top: 22px; }
+  .col .spec td:nth-child(2) { white-space: normal; font-weight: 400; }
+  .col .spec td:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .col .spec { font-size: 13.5px; } .col .spec th, .col .spec td { padding: 10px 10px; } }
+
+  /* "To confirm" marker: every unverified fact on this page wears one. Search for class="tbc" before publishing. */
+  .tbc { display: inline-block; vertical-align: middle; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); border: 1px dashed currentColor; border-radius: 999px; padding: 4px 8px; margin-inline-start: 6px; white-space: nowrap; }
+  .rl-stats .tbc { display: table; margin: 10px 0 0; }
+  .rl-stats .v.tbd { color: var(--muted); }
+</style>
+<script src="theme.js"></script>
+<script defer="" src="i18n.js"></script>
+<script defer="" src="case.js"></script>
+</head>
+<body class="cs">
+<!--
+  Same structure as fahs.html.
+  - class="detail" hides in TL;DR mode, class="tldr" shows only in TL;DR mode.
+  - Cover: assets/reach-cover.webp, landscape (class "cover cover-wide").
+  - Screens: assets/reach-*.webp, composed from the "Case Study" page of the Reach Figma file.
+  - TODO before publishing: replace or remove everything marked class="tbc" (shipped mobile nav in 04, the four numbers in 07).
+-->
+<a aria-label="Yehia Mourad, home" class="mark cs-mark" href="./"><img alt="" class="logo-l" src="assets/logo-header.svg"/><img alt="" class="logo-d" src="assets/logo-header-dark.svg"/></a>
+<div class="cs-tools">
+
+<button aria-label="Switch light or dark" class="chip theme-toggle" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+<a aria-label="Close and go back" class="chip close" href="./#work">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"></path></svg>
+</a>
+</div>
+<main class="cs-page">
+<div class="cover cover-wide" style="view-transition-name: reach-cover; background-image:url(assets/reach-cover.webp)"></div>
+<div aria-label="Reading mode" class="seg" role="tablist">
+<button class="on" data-mode="detailed" role="tab">Detailed</button>
+<button data-mode="tldr" role="tab">TL;DR</button>
+</div>
+<article class="col">
+<span class="kicker">Case study · Reach Link</span>
+<h1>
+Home to all your links
+
+</h1>
+<p class="lead">
+Reach Link is a link-in-bio product built for the Gulf, where one link has to hold socials, stores, phone numbers and locations. I designed the signed-in Home: the place where people add, order, switch on and off, and preview their links, on desktop and on a phone. It's live at <a href="https://reach.link/" rel="noopener" target="_blank">reach.link</a>.
+
+</p>
+<dl class="meta-row">
+<div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+<div><dt>Client</dt><dd>Reach Link, Kuwait · 2023 – 2025</dd></div>
+<div><dt>Scope</dt><dd>Home dashboard · Add-link flow · Mobile nav</dd></div>
+<div><dt>Platforms</dt><dd>Desktop web · iOS Safari · Android Chrome</dd></div>
+</dl>
+<!-- ===== TL;DR ===== -->
+<section class="tldr">
+<h2>The short version</h2>
+<ul>
+<li>The site promises a page in <b>under a minute</b>. The dashboard had to keep that promise.</li>
+<li>On desktop the Home is <b>split in two</b>: edit on the left, see the live page on a phone on the right.</li>
+<li>Each link row has a <b>drag handle and an on/off toggle</b>, so you can hide a link without deleting it.</li>
+<li>Adding a link takes <b>three steps</b>: pick a platform, type a username, and it's already live in the list.</li>
+<li>On mobile I tested <b>four layouts in real iOS Safari and Android Chrome</b>. A bottom tab bar fights Safari's own toolbar, so tabs went on top.</li>
+<li>Live at reach.link, with Free, PRO and PRO+ plans.</li>
+</ul>
+
+</section>
+<!-- ===== Gallery ===== -->
+<section class="gallery" aria-label="Reach Link at a glance">
+<span class="num">At a glance</span>
+<h2>Build, order and preview, in one place</h2>
+<figure data-title="Edit left, see it live right"><img alt="Reach Link desktop Home with the live phone preview, and the mobile Home" loading="lazy" src="assets/reach-wide.webp"/><figcaption>The desktop Home, with the public page mirrored on a phone, and the same Home on mobile.</figcaption></figure>
+<figure data-title="Add a link in three steps"><img alt="Reach Link add-link flow: platform sheet, username and style, then the link live in the list" loading="lazy" src="assets/reach-add-link.webp"/><figcaption>Pick a platform, add a username and a style, and it's back in the list, switched on.</figcaption></figure>
+<figure data-title="Mobile, in iOS Safari"><img alt="Four mobile Home variants inside iOS Safari" loading="lazy" src="assets/reach-mobile-ios.webp"/><figcaption>White or gray, nav on top or at the bottom, inside the real Safari toolbar.</figcaption></figure>
+<figure data-title="Mobile, in Android Chrome"><img alt="Four mobile Home variants inside Android Chrome" loading="lazy" src="assets/reach-mobile-android.webp"/><figcaption>The same four variants inside Chrome on Android.</figcaption></figure>
+</section>
+<!-- ===== 01 Overview ===== -->
+<section class="detail">
+<span class="num">01 / Overview</span>
+<h2>One link that holds everything</h2>
+<p>Reach Link turns one short URL into a page that collects everything a person or a business wants to share: socials, a store, a phone number, a location. The public site makes a simple promise: "It's free, and takes less than a minute."</p>
+
+<p>This project is the other half of that promise. Once you sign in, the Home is where you build the page, keep it in order and see what it looks like to everyone else.</p>
+
+</section>
+<!-- ===== 02 Challenge ===== -->
+<section class="detail">
+<span class="num">02 / The challenge</span>
+<h2>Keep the under-a-minute promise</h2>
+<p>The landing page promises a page in under a minute. If the dashboard feels like setup, that promise breaks on the first screen. Three things had to hold:</p>
+
+<div class="cards3">
+<div><b>Speed</b><p>Adding a link takes a couple of taps: pick a platform, type a username, save.</p></div>
+<div><b>Control</b><p>People keep many links but show only some. Order, visibility and editing are one glance away.</p></div>
+<div><b>Confidence</b><p>Every change shows on the real page right away. No publish-and-check in another tab.</p></div>
+</div>
+</section>
+<!-- ===== 03 Core idea ===== -->
+<section class="detail">
+<span class="num">03 / The core idea</span>
+<h2>Edit on the left, see it live on the right</h2>
+<p>The desktop Home is split in two. The working side holds the actions and the list of links. The other side is a phone showing the public page, so every toggle, reorder or edit has an instant, visible result. That one choice answers the confidence problem without a publish step.</p>
+
+<span class="pill">3A · Two entry points</span>
+<h3>Start where the eye lands</h3>
+<p>Add Link and Add Widgets sit at the top of the page, the first thing you see after "Hello".</p>
+
+<span class="pill">3B · A list you can steer</span>
+<h3>Reorder, hide, edit, measure</h3>
+<p>Drag handles reorder. Toggles hide a link without deleting it, so a seasonal link can come back later. Each row also has edit, stats and share.</p>
+
+<span class="pill">3C · The live page</span>
+<h3>A phone that mirrors the real thing</h3>
+<p>The preview shows the public page as visitors see it, with the share URL and a copy button right above it.</p>
+
+</section>
+<figure class="wide detail">
+<img alt="Reach Link desktop Home: actions and the list of links on the left, a phone preview of the public page on the right" class="shot-img" onerror="this.closest('figure').remove()" src="assets/reach-desktop.webp"/>
+<figcaption>The desktop Home: actions and links on the left, the live page on the right.</figcaption>
+</figure>
+<!-- ===== 04 Mobile ===== -->
+<section class="detail">
+<span class="num">04 / Mobile exploration</span>
+<h2>Same Home, four ways, in real browsers</h2>
+<p>On a phone the preview no longer fits, so the questions became navigation and surface. I built every mix of a <b>white or gray background</b> with <b>navigation on top or at the bottom</b>, then checked each one inside iOS Safari and Android Chrome instead of on a bare phone frame.</p>
+
+<span class="pill">4A · Finding</span>
+<h3>Two toolbars under one thumb</h3>
+<p>In iOS Safari, a bottom tab bar stacks right on top of the browser's own toolbar, which puts two bars of controls under the thumb. Tabs at the top avoid that, and keep Home, Appearance and Analytics in view while you scroll. <span class="tbc">To confirm: shipped variant</span></p>
+<!-- TODO: say which of the four variants shipped (01 white/bottom, 02 white/top, 03 gray/bottom, 04 gray/top), then remove the marker above. -->
+
+</section>
+<figure class="wide detail">
+<img alt="Four Reach Link mobile Home variants inside iOS Safari: white or gray background, navigation at the bottom or on top" class="shot-img" onerror="this.closest('figure').remove()" src="assets/reach-mobile-ios.webp"/>
+<figcaption>iOS Safari: the bottom bar (01, 03) sits right on Safari's toolbar.</figcaption>
+</figure>
+<figure class="wide detail">
+<img alt="The same four Reach Link mobile Home variants inside Android Chrome" class="shot-img" onerror="this.closest('figure').remove()" src="assets/reach-mobile-android.webp"/>
+<figcaption>Android Chrome: the same four variants under Chrome's address bar.</figcaption>
+</figure>
+<!-- ===== 05 Add link ===== -->
+<section class="detail">
+<span class="num">05 / Adding a link</span>
+<h2>Three steps from "I have a link" to live</h2>
+<ol class="steps">
+<li class="done">Pick a platform</li>
+<li class="done">Add a username, pick a style</li>
+<li class="now">Back in the list, already on</li>
+</ol>
+<p>Tap Add Link and a sheet opens with search, a custom-link option and the most-used platforms. Picking one opens a short form: a username, then a choice between a full button and a compact icon. More styling stays tucked into collapsed sections, there for people who want it and out of the way for everyone else. Save, and the new link is already in the list and switched on.</p>
+
+</section>
+<figure class="wide detail">
+<img alt="Reach Link add-link flow: the platform sheet, the username and style form, and the list with the new link on" class="shot-img" onerror="this.closest('figure').remove()" src="assets/reach-add-link.webp"/>
+<figcaption>Platform sheet, username and style, and the link live in the list.</figcaption>
+</figure>
+<!-- ===== 06 Next ===== -->
+<section class="detail">
+<span class="num">06 / What I'd refine next</span>
+<h2>A fresh look at the shipped design</h2>
+<p>Looking back at the screens, five changes would make the Home faster to scan and easier to trust. Each one ties back to speed, control or confidence.</p>
+
+<table class="spec">
+<thead><tr><th>#</th><th>What I saw</th><th>What I'd change</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><b>The preview drifts from the list</b></td><td>Bind the preview to the list so it's always a true mirror. <i>Confidence</i></td></tr>
+<tr><td>02</td><td><b>Two buttons compete for first place</b></td><td>Keep Add Link as the solid primary and make Widgets a secondary button. <i>Speed</i></td></tr>
+<tr><td>03</td><td><b>Four small, unlabeled row icons</b></td><td>Keep Edit and Stats visible. Move Share and Delete into a "more" menu, with a confirm step for Delete. <i>Control</i></td></tr>
+<tr><td>04</td><td><b>No preview on mobile</b></td><td>Add a floating "Preview" pill that opens the live page in a bottom sheet. <i>Confidence</i></td></tr>
+<tr><td>05</td><td><b>No first-run state</b></td><td>Guide the first minute: claim a username, add the first link, share. <i>Speed</i></td></tr>
+</tbody>
+</table>
+</section>
+<!-- ===== 07 Outcome ===== -->
+<section class="detail">
+<span class="num">07 / Outcome</span>
+<h2>Live at reach.link</h2>
+<p>The Home powers Reach Link today, with Free, PRO and PRO+ plans and pages in Arabic and English.</p>
+
+<!-- TODO: replace the four numbers below with real figures, or remove this block. -->
+<div class="rl-stats">
+<div><span class="k">Time to first link</span><span class="v tbd">__ sec</span><span class="tbc">To confirm</span></div>
+<div><span class="k">Active pages</span><span class="v tbd">__</span><span class="tbc">To confirm</span></div>
+<div><span class="k">Links per page</span><span class="v tbd">__</span><span class="tbc">To confirm</span></div>
+<div><span class="k">PRO conversion</span><span class="v tbd">__ %</span><span class="tbc">To confirm</span></div>
+</div>
+</section>
+<section class="detail">
+<span class="num">08 / What I learned</span>
+<h2>A preview is a promise</h2>
+<ul>
+<li><b>A live preview is a promise, not a decoration.</b> The moment it drifts from the real data, people stop trusting it.</li>
+<li><b>Mobile web is never just the screen.</b> The browser's own toolbars are part of the layout, so test inside them.</li>
+</ul>
+
+</section>
+</article>
+<a class="next-proj" href="./#work">
+<span class="small">Back to all work</span>
+<span class="go"><svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</main>
+</body>
+</html>
