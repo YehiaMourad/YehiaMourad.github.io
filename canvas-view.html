@@ -87,9 +87,7 @@
   .f-exp { order: 6; grid-column: span 8; height: clamp(420px, 54vh, 520px); }
   .f-contact { order: 7; grid-column: 1 / -1; min-height: 280px; }
   .proj, .f-soon { order: 5; grid-column: span 4; aspect-ratio: 4 / 3; }
-  @media (min-width: 1101px) { .f-soon, .f-reach { aspect-ratio: auto; } } /* same height as Experience beside it */
-  /* Tamoon app + design system: a pair on their own row, same height as the 4/3 frames above */
-  @media (min-width: 1101px) { .f-tamoon { grid-column: span 6; aspect-ratio: 2 / 1; } }
+  @media (min-width: 1101px) { .f-soon { aspect-ratio: auto; } } /* same height as Experience beside it */
 
   /* in progress */
   .f-soon { cursor: default; }
@@ -264,7 +262,6 @@
     .board { padding: 104px 14px 40px; gap: 46px 16px; grid-template-columns: 1fr 1fr; }
     .f-hello, .f-about, .f-exp, .f-contact { grid-column: 1 / -1; height: auto; }
     .proj, .f-soon { grid-column: span 1; }
-    .f-reach { grid-column: 1 / -1; aspect-ratio: 2 / 1; } /* the odd one out of 7 projects: full row instead of a gap */
     .f-soon .frame-body { grid-auto-rows: auto; grid-auto-flow: column; grid-auto-columns: 1fr; min-height: 0; }
     .mini { aspect-ratio: 4 / 3.4; }
     .frame-body { min-height: 300px; }
@@ -278,7 +275,6 @@
     .brand img { height: 20px; }
     .board { grid-template-columns: 1fr; }
     .f-hello, .f-about, .f-exp, .f-contact, .proj, .f-soon { grid-column: 1 / -1; }
-    .f-reach { aspect-ratio: 4 / 3; }
     .mini { aspect-ratio: 3 / 4; padding: 8px; } .mini b { font-size: 12.5px; }
     .f-hello h1 { font-size: 44px; }
     .f-about .frame-body { grid-template-columns: 1fr; }
@@ -407,7 +403,7 @@
   <a class="frame proj f-tamoon" href="tamoon.html">
     <div class="frame-label"><span>Tamoon</span><span class="mono">Case study</span><span class="size">Open ↗</span></div>
     <div class="frame-body">
-      <div class="shot" style="background-image:url(assets/tamoon-cover.webp); background-position:center"></div>
+      <div class="shot" style="background-image:url(assets/tamoon-cover.webp); background-position:left center"></div>
       <div class="cap"><div><span class="tag">MOBILE · TAMOON</span><h3>A grocery loyalty app built around the till</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
     </div>
     <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
@@ -416,7 +412,7 @@
   <a class="frame proj f-tamoon f-tamoon-ds" href="tamoon-design-system.html">
     <div class="frame-label"><span>Tamoon design system</span><span class="mono">Case study</span><span class="size">Open ↗</span></div>
     <div class="frame-body">
-      <div class="shot" style="background-image:url(assets/tamoon-ds-cover.webp); background-position:center"></div>
+      <div class="shot" style="background-image:url(assets/tamoon-ds-cover.webp); background-position:left center"></div>
       <div class="cap"><div><span class="tag">DESIGN SYSTEM · TAMOON</span><h3>Tamoon design system: one library, many brands</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
     </div>
     <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
@@ -446,8 +442,7 @@
   </section>
 
 
-  <!-- In progress: hidden while Muzain is its only card (Muzain is hidden on the homepage too). Remove "hidden" to bring it back; it then takes the slot beside Experience again. -->
-  <section class="frame f-soon" hidden>
+  <section class="frame f-soon">
     <div class="frame-label"><span>In progress</span><span class="mono">1</span></div>
     <div class="frame-body">
       <button class="mini" style="background:linear-gradient(140deg,#4f56d6,#9b5de5)" data-soon="Muzain"><i></i><small>Soon</small><b>Muzain</b></button>
