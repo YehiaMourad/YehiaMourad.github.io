@@ -444,7 +444,7 @@ body:not([data-mode="tldr"]) .tldr { display: none; }
 .tt-perm b { display: block; color: var(--ink); }
 .tt-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .tt-btns span { font-size: 13px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); }
-.tt-btns span.go { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tt-btns span.tt-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tt-row { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
 .tt-row:first-of-type { border-top: 0; }
 .tt-row small { display: block; font-size: 12.5px; color: var(--muted); }
