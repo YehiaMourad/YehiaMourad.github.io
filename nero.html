@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Nero — Yehia Mourad</title>
+<meta content="A web app that helps a parent who lives far away stay part of their child's day, with one question at a time." name="description"/>
+<meta content="Nero — Yehia Mourad" property="og:title"/>
+<meta content="A web app that helps a parent who lives far away stay part of their child's day, with one question at a time." property="og:description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap" rel="stylesheet"/>
+<link href="favicon.ico" rel="icon" sizes="32x32"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="site.webmanifest" rel="manifest"/>
+<meta content="#efece6" name="theme-color"/>
+<meta content="https://yehiamourad.github.io/assets/nero-og.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="style.css" rel="stylesheet"/>
+<style>
+  /* Nero only: fix table, the cups */
+  .fixes { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 15px; line-height: 1.45; }
+  .fixes th { text-align: start; font-size: 13px; font-weight: 500; color: var(--muted); padding: 0 14px 10px 0; }
+  .fixes td { padding: 12px 14px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .fixes td:nth-child(2) { color: var(--muted); white-space: nowrap; }
+  .cans { border-radius: 20px; background: #13244a; box-shadow: var(--shadow); overflow: hidden; padding: 34px 0; }
+  .cans svg { display: block; width: 100%; height: auto; }
+  .cans path { fill: none; stroke: #f5b82e; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .cans .pulse { stroke: #fff4d6; stroke-width: 9; stroke-dasharray: 5 200; stroke-dashoffset: 5; animation: nero-call 6s ease-in-out infinite; }
+  @keyframes nero-call { 0%, 8% { stroke-dashoffset: 5; } 42%, 54% { stroke-dashoffset: -100; } 90%, 100% { stroke-dashoffset: 5; } }
+  @media (prefers-reduced-motion: reduce) { .cans .pulse { display: none; } }
+  @media (max-width: 560px) {
+    .fixes thead { display: none; } .fixes tr { display: block; padding: 12px 0; border-top: 1px solid var(--line); }
+    .fixes td, .fixes td:nth-child(2) { display: block; padding: 0; border: 0; white-space: normal; } .fixes td:first-child { font-weight: 600; }
+  }
+</style>
+<script src="theme.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="case.js"></script>
+</head>
+<body class="cs">
+<!--
+  Same structure as fahs.html.
+  - class="detail" hides in TL;DR mode, class="tldr" shows only in TL;DR mode.
+  - Screens: assets/nero-*.webp are design mockups. Names and messages in them are invented.
+  - After the soft launch: update the numbers in 08 / Early results and in the TL;DR.
+-->
+<a aria-label="Yehia Mourad, home" class="mark cs-mark" href="./"><img alt="" class="logo-l" src="assets/logo-header.svg"/><img alt="" class="logo-d" src="assets/logo-header-dark.svg"/></a>
+<div class="cs-tools">
+
+<button aria-label="Switch light or dark" class="chip theme-toggle" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+<a aria-label="Close and go back" class="chip close" href="./#work">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"></path></svg>
+</a>
+</div>
+<main class="cs-page">
+<div class="cover cover-wide" style="view-transition-name: nero-cover; background-image:url(assets/nero-cover.webp)"></div>
+<div aria-label="Reading mode" class="seg" role="tablist">
+<button class="on" data-mode="detailed" role="tab">Detailed</button>
+<button data-mode="tldr" role="tab">TL;DR</button>
+</div>
+<article class="col">
+<span class="kicker">Case study · Nero</span>
+<h1>Helping a parent far away stay part of their child's day</h1>
+<p class="lead">The parent sends a ready-made question or challenge. The child answers by voice, photo or text, and the conversation carries on from there. I designed Nero, branded it and built it.</p>
+<dl class="meta-row">
+<div><dt>Role</dt><dd>Design, brand and build, solo</dd></div>
+<div><dt>Timeline</dt><dd>December 2026, live within a week</dd></div>
+<div><dt>Platform</dt><dd>Installable web app, Arabic RTL</dd></div>
+<div><dt>Live at</dt><dd><a href="https://getnero.app" rel="noopener" style="text-decoration:underline;text-underline-offset:3px" target="_blank">getnero.app</a></dd></div>
+</dl>
+<!-- ===== TL;DR ===== -->
+<section class="tldr">
+<h2>The short version</h2>
+<ul>
+<li>Nero gives a parent who lives far away <b>a way into a real conversation</b> with their child.</li>
+<li>The child <b>never makes an account</b>. One private link or QR code, and the parent approves any new phone.</li>
+<li>It started as one topic a day. Using it myself turned it into <b>an open chat</b>.</li>
+<li>My QA background shaped it: <b>six problems</b> that only showed up on real phones.</li>
+<li>Early use with my two children: <b>21 of their 33 messages were voice</b>.</li>
+</ul>
+</section>
+<!-- ===== Gallery ===== -->
+<section aria-label="Nero at a glance" class="gallery">
+<span class="num">At a glance</span>
+<h2>Two people, two very different screens</h2>
+<figure data-title="Sign in, talk, answer"><img alt="Nero sign-in screen, the parent's chat and the child's chat" loading="lazy" src="assets/nero-wide.webp"/><figcaption>The parent signs in with Google. The child opens a link and gets three big buttons.</figcaption></figure>
+<figure data-title="A new phone asks to join"><img alt="The child's waiting screen beside the parent's approve or reject card" loading="lazy" src="assets/nero-link.webp"/><figcaption>The child waits on one friendly screen. The parent decides.</figcaption></figure>
+<figure data-title="From a topic to a conversation"><img alt="Early screen with one daily topic beside the open chat that replaced it" loading="lazy" src="assets/nero-chat.webp"/><figcaption>Before: one topic, sent through WhatsApp. After: an open chat.</figcaption></figure>
+<figure data-title="More than one child"><img alt="Morning summary, and the chat header with and without an orange dot" loading="lazy" src="assets/nero-kids.webp"/><figcaption>A morning summary, then a row of photos. An orange dot means a reply is waiting.</figcaption></figure>
+</section>
+<section class="detail">
+<span class="num">01 / The problem</span>
+<h2>"How are you?" "Fine."</h2>
+<p>When a parent works away from home, the daily call often ends right there. Both sides want to talk. Neither has a way in.</p>
+<p>Nero gives them one: a question worth answering, and a small challenge to go with it. The hard part was that the two people using it have almost nothing in common.</p>
+</section>
+<div class="compare detail">
+<div><span class="pill">Parent</span><h3>Adult, busy</h3><dl><dt>Device</dt><dd>Own phone, signed in with Google</dd><dt>What they do</dt><dd>Send a topic, listen, reply</dd><dt>What stops them</dt><dd>Time, and running out of things to ask</dd></dl></div>
+<div><span class="pill">Child</span><h3>6 to 14 years old</h3><dl><dt>Device</dt><dd>Phone or tablet, sometimes shared</dd><dt>What they do</dt><dd>Answer by voice, photo or text</dd><dt>What stops them</dt><dd>Typing, recording, accounts</dd></dl></div>
+</div>
+<section class="detail">
+<span class="num">02 / Getting in</span>
+<h2>The child never makes an account</h2>
+<p>A nine-year-old doesn't have an email address. Any sign-up screen would have ended the experience before it started.</p>
+<span class="pill">2A · First try</span>
+<h3>A new link with every topic</h3>
+<p>The parent sent a fresh WhatsApp link each time. That added a step every day and pushed people out of the app.</p>
+<span class="pill">2B · What I shipped</span>
+<h3>One private link, sent once</h3>
+<p>A link or a QR code per child. The child adds Nero to the home screen, and everything after that arrives as a notification.</p>
+<span class="pill">2C · The cost</span>
+<h3>Whoever has the link could get in</h3>
+<p>So the link alone stopped being enough. The first phone to open it within 48 hours is linked, and any phone after that waits for the parent to approve it. The child still sees no form. The extra work moved to the parent, and only when a new phone shows up.</p>
+</section>
+<figure class="wide detail">
+<img alt="The child's waiting screen beside the parent's approve or reject card" class="shot-img" loading="lazy" src="assets/nero-link.webp"/>
+<figcaption>The child sees “one second”, and the page opens by itself once the parent approves.</figcaption>
+</figure>
+<section class="detail">
+<span class="num">03 / The pivot</span>
+<h2>From a daily topic to an open conversation</h2>
+<p>The first version was one topic a day and one reply. Then I used it as a parent. My child answered, I wanted to answer back, and the only way was to leave for WhatsApp. So I changed four things:</p>
+<ul class="after-p">
+<li>The screen became <b>a chat</b> with voice, photos and text, laid out like Arabic WhatsApp.</li>
+<li>A new topic can go out <b>at any time, up to three a day</b>. More than that starts to feel like homework.</li>
+<li>I removed the rule that <b>the child had to reply first</b>. It locked the parent out.</li>
+<li>I took <b>WhatsApp out of the flow</b> completely.</li>
+</ul>
+<p style="margin-top:16px">I had designed a content format. What people needed was a back-and-forth, and I only saw that by using it.</p>
+</section>
+<figure class="wide detail">
+<img alt="Early screen with one daily topic and a green WhatsApp button, beside the open chat that replaced it" class="shot-img" loading="lazy" src="assets/nero-chat.webp"/>
+<figcaption>Before: one topic, sent through WhatsApp. After: an open conversation.</figcaption>
+</figure>
+<section class="detail">
+<span class="num">04 / More than one child</span>
+<h2>Two questions, two answers</h2>
+<p>I mocked up three options: the children's photos in the header, a WhatsApp-style list, and a dropdown. The answer was a mix of the first two, because they answer different questions.</p>
+<ul class="after-p">
+<li><b>Who replied today?</b> A morning summary that appears once a day.</li>
+<li><b>Who do I want to talk to now?</b> A row of photos inside the chat, with an orange dot on anyone who has replied.</li>
+</ul>
+<p style="margin-top:16px">Trying it on a real phone, I removed two buttons, "My kids" and "All". Both were confusing, and the dots already did the job. A parent with one child sees none of this, only a small + in the header.</p>
+</section>
+<figure class="wide detail">
+<img alt="Morning summary with two children, the chat with an orange dot on one child, and the chat with nothing new" class="shot-img" loading="lazy" src="assets/nero-kids.webp"/>
+<figcaption>The morning summary, a reply waiting from another child, and nothing new.</figcaption>
+</figure>
+<section class="detail">
+<span class="num">05 / The brand</span>
+<h2>A phone made of two cups</h2>
+<p>The name went through several versions. Qareeb ("close") felt heavy. Wesal ("connection") was already used by other apps. One candidate made a friend think it was a music app. It ended as Nero, with a line that carries the meaning: <span dir="rtl" lang="ar">«قرّب لولادك»</span>, "get closer to your kids".</p>
+<p>A heart with a paper plane came first, then two speech bubbles that looked like every other chat app. I settled on a tin-can phone: a big blue cup for the parent, a small coral one for the child, and a string that loops into a heart.</p>
+</section>
+<figure class="wide detail">
+<div class="cans"><svg viewBox="0 0 900 260" role="img" aria-label="Two cups far apart, a big blue one and a small coral one, joined by a string that loops into a heart">
+<path class="str" d="M108 160 C230 160 320 158 400 172 C440 180 452 176 470 162 C500 138 512 96 488 78 C470 66 450 74 450 96 C450 74 430 66 412 78 C388 96 400 138 430 162 C448 176 460 180 500 172 C580 158 670 160 790 160"/><path class="pulse" pathLength="100" d="M108 160 C230 160 320 158 400 172 C440 180 452 176 470 162 C500 138 512 96 488 78 C470 66 450 74 450 96 C450 74 430 66 412 78 C388 96 400 138 430 162 C448 176 460 180 500 172 C580 158 670 160 790 160"/>
+<g transform="translate(-26 34) scale(1.8)"><g transform="rotate(-9 68 70)"><polygon points="6,49 66,31 66,109 6,91" fill="#2F5BFF" stroke="#2F5BFF" stroke-width="8" stroke-linejoin="round"/><polygon points="6,70 66,70 66,109 6,91" fill="#2348D9" stroke="#2348D9" stroke-width="8" stroke-linejoin="round"/><ellipse cx="66" cy="70" rx="12" ry="43" fill="#8AA4FF"/><ellipse cx="67.5" cy="70" rx="7.5" ry="36" fill="#17308F"/></g></g>
+<g transform="translate(906 62) scale(-1.4 1.4)"><g transform="rotate(-9 68 70)"><polygon points="6,49 66,31 66,109 6,91" fill="#FF6A45" stroke="#FF6A45" stroke-width="8" stroke-linejoin="round"/><polygon points="6,70 66,70 66,109 6,91" fill="#E8532F" stroke="#E8532F" stroke-width="8" stroke-linejoin="round"/><ellipse cx="66" cy="70" rx="12" ry="43" fill="#FFAE97"/><ellipse cx="67.5" cy="70" rx="7.5" ry="36" fill="#A3341A"/></g></g></svg></div>
+<figcaption>On the sign-in screen the cups sit at opposite edges, so the distance is the picture. While the app loads, a pulse travels to the child and back.</figcaption>
+</figure>
+<section class="detail">
+<span class="num">06 / Real phones</span>
+<h2>Tested until it worked in a child's hand</h2>
+<p>I started in QA, so I kept testing past the mockup. None of these showed up in the design file:</p>
+<table class="fixes">
+<thead><tr><th>What broke</th><th>Where</th><th>What fixed it</th></tr></thead>
+<tbody>
+<tr><td>The photo button opened nothing</td><td>Xiaomi</td><td>Two clear choices: camera or gallery</td></tr>
+<tr><td>The screen zoomed in while typing</td><td>iPhone</td><td>16px text in every field</td></tr>
+<tr><td>Voice notes lost their last word</td><td>Both</td><td>Recording runs 400 ms past the tap</td></tr>
+<tr><td>Voice notes stuck at 0:00</td><td>iPhone</td><td>The length is saved with the recording</td></tr>
+<tr><td>Voice notes wouldn't play</td><td>Xiaomi</td><td>Download the file, then play it from memory</td></tr>
+<tr><td>Parents had to sign in again every few hours</td><td>Home-screen app</td><td>Signing in now lasts seven days</td></tr>
+</tbody>
+</table>
+</section>
+<section class="detail">
+<span class="num">07 / The AI</span>
+<h2>It asked about summer in December</h2>
+<p>The AI writes the topics, so it needed testing too. Topics now know the season, school days and holidays. Each question is checked before the parent sees it: one open question, never yes or no.</p>
+<p>I also wrote the code with an AI, Claude, as a pair programmer. The decisions on this page are mine.</p>
+</section>
+<section class="detail">
+<span class="num">08 / Early results</span>
+<h2>Voice won: 21 of 33 messages</h2>
+<p>These numbers come from my own family's first four days with Nero, December 19 to 22. I sent my two children 8 topics and they answered 6. Half of those answers came within 14 minutes. Of their 33 messages, 21 were voice, 8 text and 4 photos. Three more topics went to other profiles and got no reply.</p>
+<p>Two children who know their dad built the app can't prove it works for everyone. But they back the choice to make voice the biggest button on the child's screen.</p>
+<div class="pull"><p>"The idea is lovely, and using it is fun."</p><cite>Moustafa, an Egyptian doctor and dad who tried Nero · translated from Arabic</cite></div>
+</section>
+<section class="detail">
+<span class="num">09 / What I learned</span>
+<h2>Most improvements were removals</h2>
+<ul>
+<li><b>Using it changed it.</b> The open chat and the removed buttons both came from real use, not from the canvas.</li>
+<li><b>Familiar wins.</b> Hold to record works the way it does in WhatsApp, so it needed no explaining.</li>
+<li><b>Less is easier to run.</b> WhatsApp, the reply-first rule and two navigation buttons all went.</li>
+</ul>
+<p style="margin-top:16px">Next is a soft launch with 5 to 10 parents. The number to watch is how many topics get an answer, because an unanswered question is the thing Nero exists to fix.</p>
+</section>
+</article>
+<a class="next-proj" href="./#work">
+<span class="small">Back to all work</span>
+<span class="go"><svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24" width="16"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</main>
+</body>
+</html>
