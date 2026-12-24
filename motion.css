@@ -42,10 +42,10 @@
 /* the row's hover: a paper wash sweeps in, the number turns coral, the title nudges */
 .mo-on .work .item::before { content: ""; position: absolute; inset: 0 -16px; border-radius: 14px; background: var(--paper-2); transform: scaleY(.2); opacity: 0; transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .3s; z-index: -1; }
 .mo-on .work { isolation: isolate; }
-.mo-on .work .item:hover::before { transform: scaleY(1); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .mo-on .work .item:hover::before { transform: scaleY(1); opacity: 1; } }
 .mo-on .work .item .n, .mo-on .work .item h3 { transition: color .3s, translate .45s cubic-bezier(.16,1,.3,1); }
-.mo-on .work .item:hover .n { color: var(--coral); translate: 6px 0; }
-.mo-on .work .item:hover h3 { translate: 6px 0; }
+@media (hover: hover) and (pointer: fine) { .mo-on .work .item:hover .n { color: var(--coral); translate: 6px 0; } }
+@media (hover: hover) and (pointer: fine) { .mo-on .work .item:hover h3 { translate: 6px 0; } }
 
 /* floating preview that follows the cursor (desktop) */
 .mo-preview {
@@ -57,7 +57,7 @@
 .mo-preview .tag { position: absolute; left: 12px; bottom: 12px; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(15,12,25,.72); padding: 7px 10px; border-radius: 8px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .mo-preview .tag::before { content: "↗ "; color: var(--coral); }
 .mo-has-preview .work .item .thumb { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .3s; }
-.mo-has-preview .work .item:hover .thumb { opacity: .18; transform: scale(.92); }
+@media (hover: hover) and (pointer: fine) { .mo-has-preview .work .item:hover .thumb { opacity: .18; transform: scale(.92); } }
 
 /* ---------- Journey: a coral rail fills as you scroll ---------- */
 .mo-on .timeline { position: relative; }

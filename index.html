@@ -420,10 +420,10 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
 .item .n { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .item h3 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.02em; line-height: 1.1; }
 .item p { color: var(--muted); font-size: 15px; margin-top: 2px; }
-.item .tag { font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; }
+.item .tag { justify-self: start; font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; }
 .item .thumb { width: 150px; aspect-ratio: 4/3; border-radius: 14px; background: center / cover no-repeat; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.item:hover .thumb { transform: rotate(-3deg) scale(1.06); }
-.item:hover h3 { color: var(--indigo); }
+@media (hover: hover) and (pointer: fine) { .item:hover .thumb { transform: rotate(-3deg) scale(1.06); } }
+@media (hover: hover) and (pointer: fine) { .item:hover h3 { color: var(--indigo); } }
 .item .thumb.tg-1 { background-image: linear-gradient(140deg, #4f56d6, #9b5de5); }
 .item .thumb.tg-2 { background-image: linear-gradient(140deg, #ff6a3d, #ffb36b); }
 .item .thumb.tg-3 { background-image: linear-gradient(140deg, #18181a, #3a3346); }
@@ -433,7 +433,7 @@ body.sheet-open .sheet { transform: translate(-50%, 0); opacity: 1; pointer-even
 .visuals { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
 .vcard { cursor: pointer; }
 .vimg { display: block; aspect-ratio: 4/3; border-radius: 20px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.vcard:hover .vimg { transform: translateY(-4px) rotate(-1deg); }
+@media (hover: hover) and (pointer: fine) { .vcard:hover .vimg { transform: translateY(-4px) rotate(-1deg); } }
 .vimg.tg-2 { background: linear-gradient(140deg, #ff6a3d, #ffb36b); }
 .vimg.tg-6 { background: linear-gradient(140deg, #4f56d6, #9b5de5); }
 .vmeta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 4px 0; }
